@@ -14,7 +14,7 @@ __Version__ : 1.0.0
 === URI scheme
 [%hardbreaks]
 __Host__ : unknown
-__BasePath__ : /v1
+__BasePath__ : api/v1
 __Schemes__ : HTTP
 
 
