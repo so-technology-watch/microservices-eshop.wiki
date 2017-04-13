@@ -1,0 +1,408 @@
+= Panier
+
+
+[[_overview]]
+== Overview
+Gestion des paniers du projet eShop
+
+
+=== Version information
+[%hardbreaks]
+__Version__ : 1.0.0
+
+
+=== URI scheme
+[%hardbreaks]
+__Host__ : unknown
+__BasePath__ : /v1
+__Schemes__ : HTTP
+
+
+=== Produces
+
+* `application/json`
+
+[[_paths]]
+== Paths
+
+[[_cartelements_post]]
+=== ajout d'un élément
+....
+POST /cartElements
+....
+
+
+==== Description
+permet d'ajouter un élément panier à un panier.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**payload** +
+__required__|CartElment + CustomerId|<<_elementpayload,ElementPayload>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Ajout de l'émément panier avec succès.|<<_msg,msg>>
+|**default**|Elément ajouté au panier avec succès.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* CartElements
+
+
+[[_cartelements_get]]
+=== Récupération d'un élément panier
+....
+GET /cartElements
+....
+
+
+==== Description
+permet de récupérer un élément d'un panier.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**customerId** +
+__required__|id du client.|number (int)
+|**Query**|**elementId** +
+__required__|id de l'élément|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un élément panier|<<_cartelement,CartElement>>
+|**default**|Erreur lors de la récupération de l'élément panier.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* CartElements
+
+
+[[_cartelements_put]]
+=== mise à jour d'un élément du panier
+....
+PUT /cartElements
+....
+
+
+==== Description
+Permet de mettre à jour l'un des éléments du panier.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**payload** +
+__required__|cartElement + CustomerId|<<_elementpayload,ElementPayload>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Modification de l'élément du panier avec succès.|<<_msg,msg>>
+|**default**|Une erreur s'est produite lors de la temptative de modifiaction du produit.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* CartElements
+
+
+[[_cartelements_delete]]
+=== supression d'un élément du panier
+....
+DELETE /cartElements
+....
+
+
+==== Description
+Permet de supprimer un élément du panier.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**customerId** +
+__required__|id du client|integer
+|**Query**|**elementId** +
+__required__|id de l'élément du panier|integer
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Elément du panier supprimé avec succès.|<<_msg,msg>>
+|**default**|Une erreur s'est produite lors de la temptative de suppression de l&#39;élément panier.|<<_error,Error>>
+|===
+
+
+[[_carts_post]]
+=== Ajout d'un panier.
+....
+POST /carts
+....
+
+
+==== Description
+Permet d'ajouter un panier.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**cart** +
+__required__|Un panier.|<<_cart,Cart>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Panier ajouté avec succès.|<<_id,id>>
+|**default**|Erreur lors de l'ahout du panier.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Carts
+
+
+[[_carts_get]]
+=== Récupération d'un paier.
+....
+GET /carts
+....
+
+
+==== Description
+Permet de récupérer le cotenu d'un panier
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**id** +
+__required__|id du client.|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un panier|No Content
+|**default**|Panier inconnu|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Carts
+
+
+[[_carts_put]]
+=== Modification d'un panier.
+....
+PUT /carts
+....
+
+
+==== Description
+Permet de modifier un panier déjà ajouté.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**cart** +
+__required__|Un panier.|<<_cart,Cart>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Panier modifié avec succès.|<<_id,id>>
+|**default**|Erreur lors de la modification du panier.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Carts
+
+
+[[_carts_delete]]
+=== Suppression d'un panier.
+....
+DELETE /carts
+....
+
+
+==== Description
+Permet de supprimer un panier éxistant.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**customerId** +
+__required__|id du client.|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Panier ajouté avec succès.|<<_msg,msg>>
+|**default**|Erreur lors de l'ahout du panier.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Carts
+
+
+
+
+[[_definitions]]
+== Definitions
+
+[[_cart]]
+=== Cart
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**cartElements** +
+__optional__|Liste d'éléments panier.|< <<_cartelement,CartElement>> > array
+|**customerId** +
+__optional__|Identifiant du client qui a réalisé le panier.|integer
+|**id** +
+__optional__|Identifiant unique identifiant un panier.|integer
+|**timeStamp** +
+__optional__|Date à laquelle le panier a été réalisé.|string
+|**totalPrice** +
+__optional__|Prix total de tous les élément du panier.|number
+|===
+
+
+[[_cartelement]]
+=== CartElement
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**id** +
+__optional__|Identifiant de l'élément du panier.|integer
+|**productId** +
+__optional__|Identifiant d'un produit.|integer
+|**quantity** +
+__optional__|Quantité de produits de ce type ajouté ajouté au panier.|integer
+|**unitPrice** +
+__optional__|Prix unitaire du produit de cet élément panier.|number
+|===
+
+
+[[_elementpayload]]
+=== ElementPayload
+[%hardbreaks]
+__Polymorphism__ : Composition
+
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**id** +
+__optional__|Identifiant de l'élément du panier.|integer
+|**productId** +
+__optional__|Identifiant d'un produit.|integer
+|**quantity** +
+__optional__|Quantité de produits de ce type ajouté ajouté au panier.|integer
+|**unitPrice** +
+__optional__|Prix unitaire du produit de cet élément panier.|number
+|===
+
+
+[[_error]]
+=== Error
+
+[options="header", cols=".^3,.^4"]
+|===
+|Name|Schema
+|**code** +
+__optional__|integer (int32)
+|**fields** +
+__optional__|string
+|**message** +
+__optional__|string
+|===
+
+
+[[_id]]
+=== id
+Identfiant
+
+__Type__ : integer
+
+
+[[_msg]]
+=== msg
+message passé en réponse à une requéte.
+
+__Type__ : string
+
+
+
+
+
+
