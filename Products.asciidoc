@@ -1,0 +1,576 @@
+= Products API
+
+
+[[_overview]]
+== Overview
+API for accssing the microserver products
+
+
+=== Version information
+[%hardbreaks]
+__Version__ : 1.0.0
+
+
+=== URI scheme
+[%hardbreaks]
+__BasePath__ : /api/v1
+__Schemes__ : HTTP
+
+
+=== Produces
+
+* `application/json`
+
+
+
+
+[[_paths]]
+== Paths
+
+[[_categories_post]]
+=== Ajout de catégorie
+....
+POST /categories
+....
+
+
+==== Description
+Permet de déposer une catégorie.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**category** +
+__required__|la catégorie que l'on veut ajouter|<<_category,Category>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message disant que l'ajout s'est bien passé|string
+|**default**|IllegalArgument, la catégorie n'est pas donnée.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Category
+* POST
+
+
+[[_categories_get]]
+=== Type catégorie
+....
+GET /categories
+....
+
+
+==== Description
+Renvoie une catégorie pour un id donné, toutes les catégories si aucun id n'est donné
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**id** +
+__optional__|l'id de la catégorie que l'on souhaite récupérer|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un tableau de cateogires si l'id n'est pas donné, sinon la catégorie souhaitée.|< <<_category,Category>> > array
+|**default**|IllegalArgument, l'id donné n'est pas correct.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Category
+* GET
+
+
+[[_categories_put]]
+=== Modification catégorie
+....
+PUT /categories
+....
+
+
+==== Description
+Permet de mettre à jour une catégorie.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**category** +
+__required__|la catégorie que l'on veut mettre à jour|<<_category,Category>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message disant que la mise à jour s'est bien passée|string
+|**default**|IllegalArgument, le produit n'est pas donné.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Category
+* PUT
+
+
+[[_categories_delete]]
+=== Suppréssion d'une catégorie
+....
+DELETE /categories
+....
+
+
+==== Description
+Permet de supprimer une catégorie.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**id** +
+__required__|l'id de la catégorie à supprimer|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|La suppréssion s'est bien passée|string
+|**default**|IllegalArgument, la catégorie n'existe pas|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Category
+* DELETE
+
+
+[[_products_post]]
+=== Ajout produit
+....
+POST /products
+....
+
+
+==== Description
+Permet de déposer un produit.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**produit** +
+__required__|le produit que l'on veut ajouter|<<_product,Product>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message disant que l'ajout s'est bien passé|string
+|**default**|IllegalArgument, le produit n'est pas donné.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* POST
+* Product
+
+
+[[_products_get]]
+=== Type produit
+....
+GET /products
+....
+
+
+==== Description
+Renvoie un produit pour un id donné, si l'id n'est pas donné, renvoie la liste de tous les produits.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**id** +
+__optional__|l'id du produit que l'on souhaite consulter.|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un tableau de produit si l'id n'est pas donné, sinon le produit souhaité.|< <<_productfull,ProductFull>> > array
+|**default**|IllegalArgument, l'id donné n'est pas correct.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* GET
+* Product
+
+
+[[_products_put]]
+=== Modification produit
+....
+PUT /products
+....
+
+
+==== Description
+Permet de mettre à jour un produit.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**produit** +
+__required__|le produit que l'on veut mettre à jour|<<_product,Product>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message disant que la mise à jour s'est bien passée|string
+|**default**|IllegalArgument, le produit n'est pas donné.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* PUT
+* Product
+
+
+[[_products_delete]]
+=== Suppréssion d'un produit
+....
+DELETE /products
+....
+
+
+==== Description
+Permet de supprimer un produit.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**id** +
+__required__|l'id du produit à supprimer|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|La suppréssion s'est bien passée|string
+|**default**|IllegalArgument, le produit n'existe pas|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* DELETE
+* Product
+
+
+[[_supplier_post]]
+=== Ajout de fournisseur
+....
+POST /supplier
+....
+
+
+==== Description
+Permet de déposer un fournisseur.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**supplier** +
+__required__|le fournisseur que l'on veut ajouter|<<_supplier,Supplier>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message disant que l'ajout s'est bien passé|string
+|**default**|IllegalArgument, le fournisseur n'est pas donnée.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* POST
+* Supplier
+
+
+[[_supplier_get]]
+=== Type fournisseur
+....
+GET /supplier
+....
+
+
+==== Description
+Renvoie un fournisseur pour un id donné, tous les fournisseur si aucun id n'est donné
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**id** +
+__required__|l'id du fournisseur que l'on souhaite récupérer|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un fournisseur|<<_supplier,Supplier>>
+|**default**|IllegalArgument, l'id donné n'est pas correct.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* GET
+* Supplier
+
+
+[[_supplier_put]]
+=== Modification fournisseur
+....
+PUT /supplier
+....
+
+
+==== Description
+Permet de mettre à jour un fournisseur.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**supplier** +
+__required__|le fournisseur que l'on veut mettre à jour|<<_supplier,Supplier>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message disant que la mise à jour s'est bien passée|string
+|**default**|IllegalArgument, le fournisseur n'est pas donné.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* PUT
+* Supplier
+
+
+[[_supplier_delete]]
+=== Suppréssion d'u fournisseur
+....
+DELETE /supplier
+....
+
+
+==== Description
+Permet de supprimer un fournisseur.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**id** +
+__required__|l'id du fournisseur à supprimer|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|La suppréssion s'est bien passée|string
+|**default**|IllegalArgument, le fournisseur n'existe pas|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* DELETE
+* Supplier
+
+
+
+
+
+
+[[_definitions]]
+== Definitions
+
+[[_category]]
+=== Category
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**description** +
+__optional__|La déscription du produit.|string
+|**id** +
+__optional__|L'identifiant unique de la catégorie.|number
+|**name** +
+__optional__|Le nom affiché de la catégorie.|string
+|===
+
+
+[[_error]]
+=== Error
+
+[options="header", cols=".^3,.^4"]
+|===
+|Name|Schema
+|**code** +
+__optional__|integer (int32)
+|**fields** +
+__optional__|string
+|**message** +
+__optional__|string
+|===
+
+
+[[_product]]
+=== Product
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**designation** +
+__optional__|Le nom affiché du produit.|string
+|**id** +
+__optional__|L'identifiant unique du produit.|number
+|**id_category** +
+__optional__|L'id de la catégorie de ce produit.|number
+|**id_supplier** +
+__optional__|L'id du fournisseur.|number
+|**image** +
+__optional__|L'image du produit.|string
+|**price** +
+__optional__|Le prix du produit.|number
+|**reference** +
+__optional__|La référence du produit.|string
+|===
+
+
+[[_productfull]]
+=== ProductFull
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**designation** +
+__optional__|Le nom affiché du produit.|string
+|**id** +
+__optional__|L'identifiant unique du produit.|number
+|**id_category** +
+__optional__|L'id de la catégorie de ce produit.|number
+|**id_supplier** +
+__optional__|L'id du fournisseur.|number
+|**image** +
+__optional__|L'image du produit.|string
+|**price** +
+__optional__|Le prix du produit.|number
+|**reference** +
+__optional__|La référence du produit.|string
+|**supplier** +
+__optional__||<<_supplier,Supplier>>
+|===
+
+
+[[_supplier]]
+=== Supplier
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**company_name** +
+__optional__|Le nom de l'entreprise du fournisseur.|string
+|**email** +
+__optional__|L'email du fournisseur|string
+|**id** +
+__optional__|L'identifiant unique du fournisseur.|number
+|**phone_number** +
+__optional__|Le numéro de téléphonne du fournisseur.|string
+|===
+
+
+
