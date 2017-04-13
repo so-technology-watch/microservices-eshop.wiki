@@ -1,0 +1,352 @@
+= Customers API
+
+
+[[_overview]]
+== Overview
+Gestion des clients du projet eShop
+
+
+=== Version information
+[%hardbreaks]
+__Version__ : 1.0.0
+
+
+=== URI scheme
+[%hardbreaks]
+__BasePath__ : /api/v1
+__Schemes__ : HTTP
+
+
+=== Produces
+
+* `application/json`
+
+
+[[_paths]]
+== Paths
+
+[[_auth_post]]
+=== Authentification
+....
+POST /auth
+....
+
+
+==== Description
+Permet à un client de s'authentifier avec un email et un mot de passe.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**credentials** +
+__required__|Données de connexion du client.|<<_credentials,credentials>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Authentification possible.|<<_authtoken,authToken>>
+|**default**|Authentification impossible.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Auth
+
+
+[[_auth_get]]
+=== Vérification de l'authentification
+....
+GET /auth
+....
+
+
+==== Description
+Vérifie que le token d'authentification donnée en paramètre correspond à un client et retourne le client en question.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**token** +
+__required__|token d'authentification|<<_authtoken,authToken>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|OK|No Content
+|===
+
+
+==== Tags
+
+* Auth
+
+
+[[_auth_delete]]
+=== Supression du token d'authentification
+....
+DELETE /auth
+....
+
+
+==== Description
+Permet de supprimer le token d'authentification d'un client au moment de la déconnexion par exemple.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**token** +
+__required__|token d'authentification du client|<<_authtoken,authToken>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Suppression du token d'authentification du client avec succès.|<<_msg,msg>>
+|**default**|Erreur lors de la temptative de suppression du token d'authentification du client.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Auth
+
+
+[[_customers_post]]
+=== Ajout d'un cient.
+....
+POST /customers
+....
+
+
+==== Description
+Permet d'ajouter un client.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**customer** +
+__required__|Un client.|<<_customer,Customer>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Client ajouté avec succès.|<<_id,id>>
+|**default**|Erreur lors de l'ajout du client.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Customers
+
+
+[[_customers_get]]
+=== Récupérations d'un client
+....
+GET /customers
+....
+
+
+==== Description
+Permet de récupérer un client
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**customerId** +
+__required__|id du client.|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un client|No Content
+|**default**|Une erreur s'est produite lors de la tempative de récupération du client.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Customer
+
+
+[[_customers_put]]
+=== Modification d'un client.
+....
+PUT /customers
+....
+
+
+==== Description
+Permet de modifier un client déjà ajouté.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**customer** +
+__required__|Un client.|<<_customer,Customer>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Client modifié avec succès.|<<_id,id>>
+|**default**|Erreur lors de la modification du client.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Customers
+
+
+[[_customers_delete]]
+=== Suppression d'un clientr.
+....
+DELETE /customers
+....
+
+
+==== Description
+Permet de supprimer un client éxistant.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**customerId** +
+__required__|id du client.|number (int)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Client supprimé avec succès.|<<_msg,msg>>
+|**default**|Erreur lors de l'ahout du client.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Customers
+
+
+
+
+[[_definitions]]
+== Definitions
+
+[[_customer]]
+=== Customer
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**email** +
+__optional__|Email du client.|string
+|**firstName** +
+__optional__|Prénom du client.|string
+|**id** +
+__optional__|Identifiant de l'élément du client.|number
+|**lastName** +
+__optional__|Nom du client.|string
+|===
+
+
+[[_error]]
+=== Error
+
+[options="header", cols=".^3,.^4"]
+|===
+|Name|Schema
+|**code** +
+__optional__|integer (int32)
+|**fields** +
+__optional__|string
+|**message** +
+__optional__|string
+|===
+
+
+[[_authtoken]]
+=== authToken
+token d'authentification
+
+__Type__ : string
+
+
+[[_credentials]]
+=== credentials
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**email** +
+__optional__|Email du client.|string
+|**passWord** +
+__optional__|ot de passe du client.|string
+|===
+
+
+[[_id]]
+=== id
+Identfiant
+
+__Type__ : integer
+
+
+[[_msg]]
+=== msg
+message passé en réponse à une requéte.
+
+__Type__ : string
+
+
+
+
+
