@@ -1,0 +1,245 @@
+= Products API
+
+
+[[_overview]]
+== Overview
+API for accssing the microserver products
+
+
+=== Version information
+[%hardbreaks]
+__Version__ : 1.0.0
+
+
+=== URI scheme
+[%hardbreaks]
+__BasePath__ : /api/v1
+__Schemes__ : HTTP
+
+
+=== Produces
+
+* `application/json`
+
+
+
+
+[[_paths]]
+== Paths
+
+[[_bills_post]]
+=== Type facture
+....
+POST /bills
+....
+
+
+==== Description
+Ajoute une facture à la base de données.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**facture** +
+__required__|la facture à ajouter.|<<_bill,Bill>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message indiquant que l'ajout a été fait.|string
+|**default**|IllegalArgument, l'objet donné n'est pas valide.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Facture
+* POST
+
+
+[[_bills_get]]
+=== Type facture
+....
+GET /bills
+....
+
+
+==== Description
+Renvoie une facture pour un id donné.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Query**|**id** +
+__required__|l'id da la facture que l'on souhaite consulter.|string (string)
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un facture pour l'id donné.|< <<_bill,Bill>> > array
+|**default**|IllegalArgument, l'id n'est pas donné.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Facture
+* GET
+
+
+[[_bills_put]]
+=== Type facture
+....
+PUT /bills
+....
+
+
+==== Description
+Modifie une facture à la base de données
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**facture** +
+__required__|la facture à mettre.|<<_bill,Bill>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message indiquant que la modification a été faite.|string
+|**default**|IllegalArgument, l'objet donné n'est pas valide.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* Facture
+* PUT
+
+
+[[_bills_delete]]
+=== Type facture
+....
+DELETE /bills
+....
+
+
+==== Description
+Supprime une facture de la base de donnnées.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**facture** +
+__required__|la facture à supprimer.|<<_bill,Bill>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message indiquant que la modification a été faite.|string
+|**default**|IllegalArgument, l'objet donné n'est pas valide.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* DELETE
+* Facture
+
+
+
+
+[[_definitions]]
+== Definitions
+
+[[_bill]]
+=== Bill
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**customer** +
+__optional__||<<_customer,Customer>>
+|**id** +
+__optional__|L'indentifiant de la facture.|string
+|**products** +
+__optional__|Le nom de l'entreprise du fournisseur.|string
+|**supplier** +
+__optional__||<<_supplier,Supplier>>
+|**total** +
+__optional__|Total de la commande.|number
+|===
+
+
+[[_customer]]
+=== Customer
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**id** +
+__optional__|L'identifiant unique du client.|number
+|===
+
+
+[[_error]]
+=== Error
+
+[options="header", cols=".^3,.^4"]
+|===
+|Name|Schema
+|**code** +
+__optional__|integer (int32)
+|**fields** +
+__optional__|string
+|**message** +
+__optional__|string
+|===
+
+
+[[_supplier]]
+=== Supplier
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**company_name** +
+__optional__|Le nom de l'entreprise du fournisseur.|string
+|**email** +
+__optional__|L'email du fournisseur.|string
+|**id** +
+__optional__|L'identifiant unique du fournisseur.|number
+|**phone_number** +
+__optional__|Le numéro de téléphonne du fournisseur.|string
+|===
+
+
+
