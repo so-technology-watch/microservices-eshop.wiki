@@ -201,7 +201,7 @@ __required__|le produit que l'on veut ajouter|<<_product,Product>>
 [options="header", cols=".^2,.^14,.^4"]
 |===
 |HTTP Code|Description|Schema
-|**200**|Un message disant que l'ajout s'est bien passé|string
+|**201**|Un message disant que l'ajout s'est bien passé|string
 |**default**|IllegalArgument, le produit n'est pas donné.|<<_error,Error>>
 |===
 
