@@ -518,9 +518,9 @@ __optional__|string
 __optional__|Le nom affiché du produit.|string
 |**id** +
 __optional__|L'identifiant unique du produit.|number
-|**id_category** +
+|**idCategory** +
 __optional__|L'id de la catégorie de ce produit.|number
-|**id_supplier** +
+|**idSupplier** +
 __optional__|L'id du fournisseur.|number
 |**image** +
 __optional__|L'image du produit.|string
@@ -541,9 +541,9 @@ __optional__|La référence du produit.|string
 __optional__|Le nom affiché du produit.|string
 |**id** +
 __optional__|L'identifiant unique du produit.|number
-|**id_category** +
+|**idCategory** +
 __optional__|L'id de la catégorie de ce produit.|number
-|**id_supplier** +
+|**idSupplier** +
 __optional__|L'id du fournisseur.|number
 |**image** +
 __optional__|L'image du produit.|string
@@ -568,7 +568,7 @@ __optional__|Le nom de l'entreprise du fournisseur.|string
 __optional__|L'email du fournisseur|string
 |**id** +
 __optional__|L'identifiant unique du fournisseur.|number
-|**phone_number** +
+|**phone** +
 __optional__|Le numéro de téléphonne du fournisseur.|string
 |===
 
