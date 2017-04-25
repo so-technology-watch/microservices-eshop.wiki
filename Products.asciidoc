@@ -562,7 +562,7 @@ __optional__||<<_supplier,Supplier>>
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**company_name** +
+|**company** +
 __optional__|Le nom de l'entreprise du fournisseur.|string
 |**email** +
 __optional__|L'email du fournisseur|string
