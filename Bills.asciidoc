@@ -1,4 +1,4 @@
-= Products API
+= Bills API
 
 
 [[_overview]]
@@ -231,13 +231,13 @@ __optional__|string
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**company_name** +
+|**companyName** +
 __optional__|Le nom de l'entreprise du fournisseur.|string
 |**email** +
 __optional__|L'email du fournisseur.|string
 |**id** +
 __optional__|L'identifiant unique du fournisseur.|number
-|**phone_number** +
+|**phoneNumber** +
 __optional__|Le numéro de téléphonne du fournisseur.|string
 |===
 
