@@ -28,7 +28,7 @@ __Schemes__ : HTTP
 [[_cartelements_post]]
 === ajout d'un élément
 ....
-POST /cartElements
+POST /carts/elements
 ....
 
 
@@ -64,7 +64,7 @@ __required__|CartElment + CustomerId|<<_elementpayload,ElementPayload>>
 [[_cartelements_get]]
 === Récupération d'un élément panier
 ....
-GET /cartElements
+GET /carts/{customerID}/elements/{elementID}
 ....
 
 
@@ -102,7 +102,7 @@ __required__|id de l'élément|number (int)
 [[_cartelements_put]]
 === mise à jour d'un élément du panier
 ....
-PUT /cartElements
+PUT /carts/elements
 ....
 
 
@@ -138,7 +138,7 @@ __required__|cartElement + CustomerId|<<_elementpayload,ElementPayload>>
 [[_cartelements_delete]]
 === supression d'un élément du panier
 ....
-DELETE /cartElements
+DELETE /carts/{customerID}/elements/{elementID}
 ....
 
 
