@@ -287,14 +287,10 @@ __required__|id du client.|number (int)
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**email** +
-__optional__|Email du client.|string
-|**firstName** +
-__optional__|Prénom du client.|string
-|**id** +
-__optional__|Identifiant de l'élément du client.|number
-|**lastName** +
-__optional__|Nom du client.|string
+|**email**|Email du client.|string
+|**firstName**|Prénom du client.|string
+|**id**|Identifiant de l'élément du client.|number
+|**lastName**|Nom du client.|string
 |===
 
 
@@ -304,12 +300,9 @@ __optional__|Nom du client.|string
 [options="header", cols=".^3,.^4"]
 |===
 |Name|Schema
-|**code** +
-__optional__|integer (int32)
-|**fields** +
-__optional__|string
-|**message** +
-__optional__|string
+|**code**|integer (int32)
+|**fields**|string
+|**message**|string
 |===
 
 
@@ -326,10 +319,8 @@ __Type__ : string
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**email** +
-__optional__|Email du client.|string
-|**passWord** +
-__optional__|ot de passe du client.|string
+|**email**|Email du client.|string
+|**passWord**|mot de passe du client.|string
 |===
 
 
