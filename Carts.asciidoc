@@ -323,16 +323,11 @@ __required__|id du client.|number (int)
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**cartElements** +
-__optional__|Liste d'éléments panier.|< <<_cartelement,CartElement>> > array
-|**customerId** +
-__optional__|Identifiant du client qui a réalisé le panier.|integer
-|**id** +
-__optional__|Identifiant unique identifiant un panier.|integer
-|**timeStamp** +
-__optional__|Date à laquelle le panier a été réalisé.|string
-|**totalPrice** +
-__optional__|Prix total de tous les élément du panier.|number
+|**cartElements**|Liste d'éléments panier.|< <<_cartelement,CartElement>> > array
+|**customerId**|Identifiant du client qui a réalisé le panier.|integer
+|**id**|Identifiant unique identifiant un panier.|integer
+|**timeStamp**|Date à laquelle le panier a été réalisé.|string
+|**totalPrice**|Prix total de tous les élément du panier.|number
 |===
 
 
@@ -342,14 +337,10 @@ __optional__|Prix total de tous les élément du panier.|number
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**id** +
-__optional__|Identifiant de l'élément du panier.|integer
-|**productId** +
-__optional__|Identifiant d'un produit.|integer
-|**quantity** +
-__optional__|Quantité de produits de ce type ajouté ajouté au panier.|integer
-|**unitPrice** +
-__optional__|Prix unitaire du produit de cet élément panier.|number
+|**id**|Identifiant de l'élément du panier.|integer
+|**productId**|Identifiant d'un produit.|integer
+|**quantity**|Quantité de produits de ce type ajouté ajouté au panier.|integer
+|**unitPrice**|Prix unitaire du produit de cet élément panier.|number
 |===
 
 
@@ -362,14 +353,10 @@ __Polymorphism__ : Composition
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**id** +
-__optional__|Identifiant de l'élément du panier.|integer
-|**productId** +
-__optional__|Identifiant d'un produit.|integer
-|**quantity** +
-__optional__|Quantité de produits de ce type ajouté ajouté au panier.|integer
-|**unitPrice** +
-__optional__|Prix unitaire du produit de cet élément panier.|number
+|**id**|Identifiant de l'élément du panier.|integer
+|**productId**|Identifiant d'un produit.|integer
+|**quantity**|Quantité de produits de ce type ajouté ajouté au panier.|integer
+|**unitPrice**|Prix unitaire du produit de cet élément panier.|number
 |===
 
 
@@ -379,12 +366,9 @@ __optional__|Prix unitaire du produit de cet élément panier.|number
 [options="header", cols=".^3,.^4"]
 |===
 |Name|Schema
-|**code** +
-__optional__|integer (int32)
-|**fields** +
-__optional__|string
-|**message** +
-__optional__|string
+|**code**|integer (int32)
+|**fields**|string
+|**message**|string
 |===
 
 
