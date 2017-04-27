@@ -174,7 +174,35 @@ __required__|la facture à supprimer.|<<_bill,Bill>>
 * DELETE
 * Facture
 
+==== Description
+Créer une facture avec un id client donné
+appelle les service carts et products pour récupérer les informations
 
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Body**|**facture** +
+__required__|l'id du client à facturer.|<<_bill,Bill>>
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Un message indiquant que la modification a été faite.|string
+|**default**|IllegalArgument, l'objet donné n'est pas valide.|<<_error,Error>>
+|===
+
+
+==== Tags
+
+* POST
+* Facture
+* Pay
 
 
 [[_definitions]]
