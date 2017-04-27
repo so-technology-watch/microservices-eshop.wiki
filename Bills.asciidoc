@@ -205,8 +205,7 @@ __optional__|Total de la commande.|number
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**id** +
-__optional__|L'identifiant unique du client.|number
+|**id**|L'identifiant unique du client.|number
 |===
 
 
