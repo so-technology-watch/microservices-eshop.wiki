@@ -195,7 +195,7 @@ __required__|Un panier.|<<_cart,Cart>>
 |===
 |HTTP Code|Description|Schema
 |**200**|Panier ajouté avec succès.|<<_id,id>>
-|**default**|Erreur lors de l'ahout du panier.|<<_error,Error>>
+|**default**|Erreur lors de l'ajout du panier.|<<_error,Error>>
 |===
 
 
