@@ -186,16 +186,11 @@ __required__|la facture à supprimer.|<<_bill,Bill>>
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**customer** +
-__optional__||<<_customer,Customer>>
-|**id** +
-__optional__|L'indentifiant de la facture.|string
-|**products** +
-__optional__|Le nom de l'entreprise du fournisseur.|string
-|**supplier** +
-__optional__||<<_supplier,Supplier>>
-|**total** +
-__optional__|Total de la commande.|number
+|**customer**||<<_customer,Customer>>
+|**id**|L'indentifiant de la facture.|string
+|**products**|Le nom de l'entreprise du fournisseur.|string
+|**supplier**||<<_supplier,Supplier>>
+|**total**|Total de la commande.|number
 |===
 
 
@@ -215,12 +210,9 @@ __optional__|Total de la commande.|number
 [options="header", cols=".^3,.^4"]
 |===
 |Name|Schema
-|**code** +
-__optional__|integer (int32)
-|**fields** +
-__optional__|string
-|**message** +
-__optional__|string
+|**code**|integer (int32)
+|**fields**|string
+|**message**|string
 |===
 
 
@@ -230,14 +222,10 @@ __optional__|string
 [options="header", cols=".^3,.^11,.^4"]
 |===
 |Name|Description|Schema
-|**companyName** +
-__optional__|Le nom de l'entreprise du fournisseur.|string
-|**email** +
-__optional__|L'email du fournisseur.|string
-|**id** +
-__optional__|L'identifiant unique du fournisseur.|number
-|**phoneNumber** +
-__optional__|Le numéro de téléphonne du fournisseur.|string
+|**companyName**|Le nom de l'entreprise du fournisseur.|string
+|**email**|L'email du fournisseur.|string
+|**id**|L'identifiant unique du fournisseur.|number
+|**phoneNumber**|Le numéro de téléphonne du fournisseur.|string
 |===
 
 
