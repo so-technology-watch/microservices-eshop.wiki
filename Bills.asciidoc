@@ -178,7 +178,7 @@ __required__|la facture à supprimer.|<<_bill,Bill>>
 [[_bills_create]]
 === Type facture
 ....
-POST /pay
+POST /pay/:idClient
 ....
 
 ==== Description
@@ -190,8 +190,8 @@ appelle les service carts et products pour récupérer les informations
 [options="header", cols=".^2,.^3,.^9,.^4"]
 |===
 |Type|Name|Description|Schema
-|**Body**|**facture** +
-__required__|l'id du client à facturer.|<<_bill,Bill>>
+|**Body**|**idClient** +
+__required__|l'id du client à facturer.|int (int)
 |===
 
 
