@@ -206,7 +206,7 @@ __optional__|Total de la commande.|number
 |===
 |Name|Description|Schema
 |**id** +
-__optional__|L'identifiant unique du client.|number
+L'identifiant unique du client.|number
 |===
 
 
